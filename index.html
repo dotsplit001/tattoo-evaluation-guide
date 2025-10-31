@@ -26,25 +26,42 @@
     }
   </script>
   
-  <style type="text/tailwindcss">
-    @layer utilities {
-      .content-auto {
-        content-visibility: auto;
-      }
-      .slider-thumb::-webkit-slider-thumb {
-        @apply appearance-none w-5 h-5 rounded-full bg-accent cursor-pointer hover:bg-accent/80 transition-colors;
-      }
-      .rating-bar {
-        @apply h-2 bg-gray-200 rounded-full overflow-hidden;
-      }
-      .rating-fill {
-        @apply h-full bg-accent transition-all duration-300 ease-out;
-      }
-      .card-hover {
-        @apply hover:shadow-lg transition-shadow duration-300;
-      }
-    }
-  </style>
+<style>
+  .slider-thumb::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 9999px;
+    background-color: #ff4d4d;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .slider-thumb::-webkit-slider-thumb:hover {
+    background-color: rgba(255, 77, 77, 0.8);
+  }
+
+  .rating-bar {
+    height: 0.5rem;
+    background-color: #e5e5e5;
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .rating-fill {
+    height: 100%;
+    background-color: #ff4d4d;
+    transition: all 0.3s ease-out;
+  }
+
+  .card-hover {
+    transition: box-shadow 0.3s;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+  }
+</style>
 </head>
 
 <body class="bg-light text-primary font-sans min-h-screen">
@@ -200,7 +217,7 @@
 
   <footer class="bg-primary text-white py-8">
     <div class="container mx-auto px-4 text-center text-sm opacity-70">
-      <p>纹身作品评价指南 &copy; 2023</p>
+      <p>纹身作品评价指南 &copy; 2025</p>
       <p class="mt-2">参考国际主要纹身赛事评判标准</p>
     </div>
   </footer>
@@ -370,4 +387,5 @@
     }
   </script>
 </body>
+
 </html>
