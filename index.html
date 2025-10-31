@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>纹身作品评价指南</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1a1a1a',
+            secondary: '#666666',
+            accent: '#ff4d4d',
+            light: '#f5f5f5',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .slider-thumb::-webkit-slider-thumb {
+        @apply appearance-none w-5 h-5 rounded-full bg-accent cursor-pointer hover:bg-accent/80 transition-colors;
+      }
+      .rating-bar {
+        @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+      }
+      .rating-fill {
+        @apply h-full bg-accent transition-all duration-300 ease-out;
+      }
+      .card-hover {
+        @apply hover:shadow-lg transition-shadow duration-300;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-light text-primary font-sans min-h-screen">
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold flex items-center">
+        <i class="fa fa-tint text-accent mr-2"></i>
+        <span>纹身作品评价指南</span>
+      </h1>
+      <div class="text-sm text-secondary">
+        <span class="hidden md:inline">Tattoo Evaluation Guide</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8">
+    <!-- 介绍部分 -->
+    <section class="mb-12 max-w-3xl mx-auto">
+      <p class="text-secondary mb-6">
+        本表参考国际主要纹身赛事（如 Mondial du Tatouage, London Tattoo Convention, Golden State Expo）的评判标准，用于公众对纹身作品进行自我或他人作品的赏析与评分。
+      </p>
+      
+      <div class="bg-white p-6 rounded-lg shadow-sm mb-8 card-hover">
+        <h2 class="text-xl font-semibold mb-4">使用方法</h2>
+        <ul class="space-y-2 text-secondary">
+          <li class="flex items-start">
+            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+            <span>逐项打分：每个维度请根据作品表现程度在「1–10」之间评分。</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+            <span>参考提示：每项下方均有评判提示，帮助理解标准。</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+            <span>综合评价：最后将各项得分加总，得出总分（满分100分）。</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+            <span>适用范围：适用于任何风格（彩色/黑灰/写实/传统/新派等）。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 评分区域 -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+      <!-- 评分项 -->
+      <div class="lg:col-span-2 space-y-6">
+        <div id="rating-items">
+          <!-- 评分项将通过JS动态生成 -->
+        </div>
+      </div>
+
+      <!-- 结果面板 -->
+      <div class="lg:col-span-1">
+        <div class="bg-white p-6 rounded-lg shadow-sm sticky top-24 card-hover">
+          <h2 class="text-xl font-semibold mb-6 pb-4 border-b border-gray-100">评价结果</h2>
+          
+          <div class="mb-8">
+            <div class="flex justify-between mb-2">
+              <span class="text-secondary">总分</span>
+              <span id="total-score" class="text-3xl font-bold">0</span>
+            </div>
+            <div class="rating-bar">
+              <div id="total-bar" class="rating-fill" style="width: 0%"></div>
+            </div>
+            <div class="text-right text-sm text-secondary mt-1">/ 100</div>
+          </div>
+          
+          <div class="mb-6">
+            <h3 class="text-sm text-secondary mb-2">评价等级</h3>
+            <div id="rating-level" class="text-lg font-medium py-2 px-4 bg-gray-100 rounded text-center">
+              请开始评分
+            </div>
+          </div>
+          
+          <div>
+            <h3 class="text-sm text-secondary mb-2">等级说明</h3>
+            <div id="rating-description" class="text-sm text-secondary bg-gray-50 p-3 rounded">
+              完成所有评分项后将显示相应说明
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果参考 -->
+    <section class="mb-16 max-w-3xl mx-auto">
+      <h2 class="text-xl font-semibold mb-6">结果参考</h2>
+      <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-100">
+          <thead>
+            <tr class="bg-gray-50">
+              <th class="px-6 py-3 text-left text-xs font-medium text-secondary uppercase tracking-wider">总分范围</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-secondary uppercase tracking-wider">评价等级</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-secondary uppercase tracking-wider">说明</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">90–100</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">★★★★★ 卓越级</td>
+              <td class="px-6 py-4 text-sm text-secondary">可比肩国际比赛获奖作品</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">75–89</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">★★★★ 优秀级</td>
+              <td class="px-6 py-4 text-sm text-secondary">技术成熟，个性鲜明</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">60–74</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">★★★ 合格级</td>
+              <td class="px-6 py-4 text-sm text-secondary">有亮点但存在明显缺陷</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">45–59</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">★★ 初学级</td>
+              <td class="px-6 py-4 text-sm text-secondary">结构或技术问题较多</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">0–44</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm">★ 欠佳级</td>
+              <td class="px-6 py-4 text-sm text-secondary">不建议作为长期作品</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 附注 -->
+    <section class="mb-16 max-w-3xl mx-auto">
+      <h2 class="text-xl font-semibold mb-4">附注</h2>
+      <div class="bg-white p-6 rounded-lg shadow-sm card-hover">
+        <ul class="space-y-3 text-secondary">
+          <li class="flex items-start">
+            <i class="fa fa-info-circle text-accent mt-1 mr-2"></i>
+            <span>若作品仍在愈合中，请谨慎评估清洁度与饱和度。</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-info-circle text-accent mt-1 mr-2"></i>
+            <span>尺寸与位置不直接影响得分，但影响观感协调性。</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-info-circle text-accent mt-1 mr-2"></i>
+            <span>建议对比同一风格作品评分，避免跨风格误差。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-white py-8">
+    <div class="container mx-auto px-4 text-center text-sm opacity-70">
+      <p>纹身作品评价指南 &copy; 2023</p>
+      <p class="mt-2">参考国际主要纹身赛事评判标准</p>
+    </div>
+  </footer>
+
+  <script>
+    // 评分项数据
+    const ratingItems = [
+      {
+        id: 'overall',
+        name: '整体外观',
+        english: 'Overall Impression',
+        description: '视觉平衡、完成度、第一印象。是否让人“一眼干净”？'
+      },
+      {
+        id: 'composition',
+        name: '构图与布局',
+        english: 'Composition & Placement',
+        description: '设计是否贴合身体结构？远看清晰、近看不乱？与周边纹身是否协调？'
+      },
+      {
+        id: 'linework',
+        name: '线条与技术',
+        english: 'Line Work & Technique',
+        description: '线条是否稳、匀、流畅？无晕染或断裂？边缘干净利落？'
+      },
+      {
+        id: 'shading',
+        name: '阴影与明暗层次',
+        english: 'Shading & Depth',
+        description: '光影是否自然？有深度感？阴影过渡是否平滑？'
+      },
+      {
+        id: 'color',
+        name: '色彩与饱和度',
+        english: 'Color & Saturation',
+        description: '色彩鲜明、饱和？黑灰对比明显？是否褪色或混浊？'
+      },
+      {
+        id: 'creativity',
+        name: '创意与原创性',
+        english: 'Creativity & Originality',
+        description: '概念是否新颖？题材是否独特？与常见作品相比是否有突破？'
+      },
+      {
+        id: 'flow',
+        name: '流动性与动感',
+        english: 'Flow & Motion',
+        description: '图案是否与肌肉方向自然融合？视觉上是否有“流动感”？'
+      },
+      {
+        id: 'cleanliness',
+        name: '清洁与愈合质量',
+        english: 'Cleanliness & Healing',
+        description: '是否存在疤痕、红肿、晕色？愈合后是否仍保持完整？'
+      },
+      {
+        id: 'difficulty',
+        name: '难度与面积',
+        english: 'Difficulty & Coverage',
+        description: '图案是否技术要求高？大面积是否保持一致质量？'
+      },
+      {
+        id: 'finish',
+        name: '专业细节与完成度',
+        english: 'Professional Finish',
+        description: '边缘、填充、过渡、整体节奏是否专业？是否有未完成感？'
+      }
+    ];
+
+    // 评价等级数据
+    const ratingLevels = [
+      { range: [90, 100], level: '★★★★★ 卓越级', description: '可比肩国际比赛获奖作品', color: 'bg-green-100 text-green-800' },
+      { range: [75, 89], level: '★★★★ 优秀级', description: '技术成熟，个性鲜明', color: 'bg-blue-100 text-blue-800' },
+      { range: [60, 74], level: '★★★ 合格级', description: '有亮点但存在明显缺陷', color: 'bg-yellow-100 text-yellow-800' },
+      { range: [45, 59], level: '★★ 初学级', description: '结构或技术问题较多', color: 'bg-orange-100 text-orange-800' },
+      { range: [0, 44], level: '★ 欠佳级', description: '不建议作为长期作品', color: 'bg-red-100 text-red-800' }
+    ];
+
+    // 获取评分容器
+    const ratingContainer = document.getElementById('rating-items');
+    
+    // 初始化分数存储对象
+    const scores = {};
+    ratingItems.forEach(item => {
+      scores[item.id] = 0;
+    });
+
+    // 生成评分项
+    ratingItems.forEach((item, index) => {
+      const ratingItem = document.createElement('div');
+      ratingItem.className = 'bg-white p-6 rounded-lg shadow-sm card-hover';
+      ratingItem.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+          <div>
+            <h3 class="font-medium">${index + 1}. ${item.name}</h3>
+            <p class="text-sm text-secondary italic">${item.english}</p>
+          </div>
+          <div class="mt-2 md:mt-0 flex items-center">
+            <span id="${item.id}-value" class="text-lg font-bold w-8 text-center">0</span>
+            <span class="text-secondary ml-1">/ 10</span>
+          </div>
+        </div>
+        
+        <input 
+          type="range" 
+          id="${item.id}-slider" 
+          min="0" 
+          max="10" 
+          value="0" 
+          class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb"
+        >
+        
+        <div class="mt-4">
+          <div class="rating-bar">
+            <div id="${item.id}-bar" class="rating-fill" style="width: 0%"></div>
+          </div>
+          <p class="mt-3 text-sm text-secondary">${item.description}</p>
+        </div>
+      `;
+      
+      ratingContainer.appendChild(ratingItem);
+      
+      // 添加滑块事件监听
+      const slider = document.getElementById(`${item.id}-slider`);
+      slider.addEventListener('input', function() {
+        const value = parseInt(this.value);
+        scores[item.id] = value;
+        
+        // 更新显示
+        document.getElementById(`${item.id}-value`).textContent = value;
+        document.getElementById(`${item.id}-bar`).style.width = `${value * 10}%`;
+        
+        // 更新总分和评价
+        updateTotalScore();
+      });
+    });
+
+    // 更新总分和评价等级
+    function updateTotalScore() {
+      // 计算总分
+      let total = 0;
+      Object.values(scores).forEach(score => {
+        total += score;
+      });
+      
+      // 更新总分显示
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('total-bar').style.width = `${total}%`;
+      
+      // 确定评价等级
+      let levelInfo = null;
+      for (const level of ratingLevels) {
+        if (total >= level.range[0] && total <= level.range[1]) {
+          levelInfo = level;
+          break;
+        }
+      }
+      
+      // 更新评价等级显示
+      if (levelInfo) {
+        const levelElement = document.getElementById('rating-level');
+        levelElement.className = `text-lg font-medium py-2 px-4 rounded text-center ${levelInfo.color}`;
+        levelElement.textContent = levelInfo.level;
+        
+        document.getElementById('rating-description').textContent = levelInfo.description;
+      }
+    }
+  </script>
+</body>
+</html>
